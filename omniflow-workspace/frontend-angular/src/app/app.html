@@ -1,0 +1,136 @@
+<main>
+  <div class="noise"></div>
+  <div class="red-beam beam-one"></div>
+  <div class="red-beam beam-two"></div>
+
+  <nav>
+    <a class="brand" href="#">
+      <span class="mark"><i></i>V</span>
+      <span>VANTA <b>VAULT</b></span>
+    </a>
+    <div class="navlinks">
+      <a href="#overview" class="active">The vault</a>
+      <a href="#flow">Money map</a>
+      <a href="#import">Intelligence</a>
+    </div>
+    <div class="profile"><span class="live"></span> PRIVATE NODE <b>01</b></div>
+  </nav>
+
+  <div class="operation-bar">
+    <span>OPERATION / CAPITAL</span>
+    <div><i></i> ENCRYPTED SESSION</div>
+    <b>06 AUG 2026 · 18:58 IST</b>
+  </div>
+
+  <section id="overview" class="hero panel">
+    <div class="hero-grid"></div>
+    <div class="orbit orbit-a"></div>
+    <div class="orbit orbit-b"></div>
+    <app-financial-core />
+    <div class="hero-copy">
+      <span class="kicker red"><i></i> AUTONOMOUS WEALTH INTELLIGENCE</span>
+      <h1>Control every<br><em>moving piece.</em></h1>
+      <p>See the whole operation. Every account, card and hidden transfer reconciled inside your private vault.</p>
+      <div class="hero-actions">
+        <button>Enter the money map <span>↗</span></button>
+        <small><b>04</b> SOURCES SECURED</small>
+      </div>
+    </div>
+    <div class="core-label"><span>VAULT CORE / NEURAL LEDGER</span><b>ARMED</b></div>
+    <div class="hero-index">01 <span>/ 04</span></div>
+  </section>
+
+  <section class="metrics">
+    @for (metric of metrics; track metric.label; let index = $index) {
+      <article class="metric panel">
+        <div><span>0{{ index + 1 }}</span><small>{{ metric.label }}</small><i>•••</i></div>
+        <strong>{{ metric.prefix }}{{ metric.value }}<sup>{{ metric.suffix }}</sup></strong>
+        <footer><b [class.negative]="metric.negative">{{ metric.change }}</b><span>{{ metric.note }}</span></footer>
+        <div class="metric-scan"></div>
+      </article>
+    }
+  </section>
+
+  <section id="flow" class="flow panel">
+    <div class="flow-topline">
+      <span>CAPITAL ARCHITECTURE / REAL-TIME</span>
+      <b><i></i> ORCHESTRATING 247 EVENTS</b>
+    </div>
+
+    <header>
+      <div>
+        <span class="kicker red"><i></i> MONEY FLOW THEATER</span>
+        <h2>Full-spectrum routing view</h2>
+        <p>Three-dimensional architecture of inflow intake, vault redistribution, and controlled outflow.</p>
+      </div>
+      <div class="tabs">
+        <button class="selected">30 DAYS</button>
+        <button>90 DAYS</button>
+        <button>ALL TIME</button>
+      </div>
+    </header>
+
+    <div class="flow-stage">
+      <div class="mode-rail">
+        <button class="mode selected"><span>01</span><strong>INFLOW GRID</strong><small>Sources and intake pressure</small></button>
+        <button class="mode"><span>02</span><strong>VAULT ROUTER</strong><small>Allocation and relay behavior</small></button>
+        <button class="mode"><span>03</span><strong>OUTFLOW TRACE</strong><small>Expense channels and drains</small></button>
+      </div>
+
+      <div class="flow-viewport">
+        <div class="flow-pins">
+          <article><span>INGESTION</span><strong>₹2.22L</strong></article>
+          <article><span>RETENTION</span><strong>34.8%</strong></article>
+          <article><span>ACTIVE LINKS</span><strong>31</strong></article>
+        </div>
+        <app-cash-flow-sankey />
+      </div>
+
+      <aside>
+        <span class="aside-label">FLOW STATUS</span>
+        <strong>₹2.22L</strong>
+        <small>TOTAL INFLOW</small>
+        <div class="signal">
+          <i style="--h:72%"></i><i style="--h:48%"></i><i style="--h:86%"></i>
+          <i style="--h:61%"></i><i style="--h:94%"></i><i style="--h:54%"></i>
+        </div>
+        <ul>
+          <li><i class="cyan"></i><span>Captured</span><b>₹2.22L</b></li>
+          <li><i class="green"></i><span>Secured</span><b>₹72K</b></li>
+          <li><i class="pink"></i><span>Deployed</span><b>₹86.4K</b></li>
+        </ul>
+        <div class="health"><span>VAULT EFFICIENCY</span><b>94.7%</b></div>
+      </aside>
+    </div>
+
+    <div class="flow-legend">
+      <span><i class="cyan"></i> Income channels</span>
+      <span><i class="green"></i> Protected assets</span>
+      <span><i class="pink"></i> Expense exits</span>
+      <b><i></i> 34.8% CAPITAL RETENTION</b>
+    </div>
+  </section>
+
+  <section class="lower-grid">
+    <div id="import"><app-csv-upload-mapper /></div>
+    <section class="cards panel">
+      <header>
+        <div><span class="kicker red">ACCESS ARSENAL</span><h2>Cards & rewards</h2></div>
+        <span>3 ACTIVE</span>
+      </header>
+      <div class="card-stack">
+        @for (card of cards; track card.name; let index = $index) {
+          <article class="credit-card" [style.--accent]="card.color" [style.--index]="index">
+            <div><span>VANTA / {{ card.tier }}</span><b>◆</b></div>
+            <h3>{{ card.name }}</h3>
+            <p>•••• {{ card.number }}</p>
+            <footer><span>LOCK {{ card.due }}</span><strong>{{ card.points }} PTS</strong></footer>
+          </article>
+        }
+      </div>
+      <div class="reward-line"><span>EXTRACTED THIS CYCLE</span><strong>₹4,830 <small>+18.2%</small></strong></div>
+    </section>
+  </section>
+
+  <footer class="page-footer"><span>VANTA VAULT / PRIVATE MODE</span><span>Own the intelligence. Control the operation.</span><b><i></i> ZERO EXTERNAL ACCESS</b></footer>
+</main>

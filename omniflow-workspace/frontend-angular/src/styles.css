@@ -1,0 +1,8 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@400;500;600&display=swap');
+@import "tailwindcss";
+
+:root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; background: #090a0c; color: #e5edf5; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; min-width: 320px; background: radial-gradient(circle at 78% -8%, rgba(255, 20, 55, .11), transparent 31%), radial-gradient(circle at 5% 35%, rgba(92, 5, 22, .08), transparent 25%), #090a0c; }
+button, select, input { font: inherit; }
