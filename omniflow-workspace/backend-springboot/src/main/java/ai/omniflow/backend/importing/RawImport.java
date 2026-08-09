@@ -1,21 +1,35 @@
 package ai.omniflow.backend.importing;
 
+import jakarta.persistence.*;
 import java.time.Instant;
-import java.util.List;
-import java.util.Map;
 
-import org.springframework.data.annotation.Id;
-import org.springframework.data.mongodb.core.mapping.Document;
+@Entity
+@Table(name = "raw_imports")
+public class RawImport {
 
-@Document("raw_imports")
-public record RawImport(
-        @Id String id,
-        String fileName,
-        String accountId,
-        Instant importedAt,
-        int headerRow,
-        List<String> headers,
-        Map<String, String> mapping,
-        List<Map<String, String>> rows,
-        String status) {
+    @Id
+    @GeneratedValue(strategy = GenerationType.UUID)
+    private String id;
+
+    private String fileName;
+    private String accountId;
+    private Instant importedAt;
+    private int rowCount;
+    private String status;
+
+    public RawImport() {}
+
+    public String getId() { return id; }
+    public String getFileName() { return fileName; }
+    public String getAccountId() { return accountId; }
+    public Instant getImportedAt() { return importedAt; }
+    public int getRowCount() { return rowCount; }
+    public String getStatus() { return status; }
+
+    public void setId(String id) { this.id = id; }
+    public void setFileName(String fileName) { this.fileName = fileName; }
+    public void setAccountId(String accountId) { this.accountId = accountId; }
+    public void setImportedAt(Instant importedAt) { this.importedAt = importedAt; }
+    public void setRowCount(int rowCount) { this.rowCount = rowCount; }
+    public void setStatus(String status) { this.status = status; }
 }

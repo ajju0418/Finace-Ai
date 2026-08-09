@@ -1,1 +1,22 @@
 :host{display:block}.mapper{padding:25px;border:1px solid rgba(148,163,184,.13);border-radius:24px;background:linear-gradient(145deg,rgba(20,25,31,.92),rgba(12,15,18,.7));box-shadow:0 24px 70px rgba(0,0,0,.28)}header{display:flex;align-items:start;justify-content:space-between;margin-bottom:18px}h2{margin:5px 0 0;font:600 24px/1.2 Outfit;color:#f8fafc}.eyebrow{color:#00f2fe;font-size:10px;letter-spacing:.2em;font-weight:700}.secure{padding:7px 10px;border:1px solid rgba(24,224,168,.2);border-radius:99px;background:rgba(24,224,168,.07);color:#18e0a8;font-size:9px;letter-spacing:.12em}.dropzone{display:flex;min-height:122px;flex-direction:column;align-items:center;justify-content:center;border:1px dashed rgba(0,242,254,.3);border-radius:17px;background:radial-gradient(circle at 50% 120%,rgba(0,242,254,.13),transparent 60%);cursor:pointer;transition:.3s}.dropzone:hover{border-color:#00f2fe;transform:translateY(-2px)}input{display:none}.upload-icon{display:grid;width:34px;height:34px;place-items:center;margin-bottom:8px;border-radius:10px;background:rgba(0,242,254,.1);color:#00f2fe;font-size:22px}.dropzone strong{color:#e2e8f0;font-size:13px}.dropzone small{margin-top:4px;color:#64748b}.mapping-head,.mapping-row{display:grid;grid-template-columns:1fr 20px 1fr 24px;gap:10px;align-items:center}.mapping-head{margin:20px 0 8px;color:#475569;font-size:9px;letter-spacing:.13em}.mapping-head span:nth-child(2){grid-column:3}.mapping-row{padding:8px 10px;margin:6px 0;border:1px solid rgba(148,163,184,.08);border-radius:11px;background:rgba(255,255,255,.02)}code{color:#94a3b8;font:11px Inter}.arrow{color:#334155}select{width:100%;padding:7px 9px;border:0;border-radius:7px;outline:0;background:#171d23;color:#cbd5e1;font:11px Inter}.check{color:#18e0a8}button{display:flex;width:100%;align-items:center;justify-content:space-between;margin-top:16px;padding:12px 15px;border:1px solid rgba(0,242,254,.2);border-radius:11px;background:linear-gradient(90deg,rgba(0,242,254,.16),rgba(79,172,254,.08));color:#dffcff;font:600 12px Inter;cursor:pointer}button:hover{box-shadow:0 0 25px rgba(0,242,254,.1)}
+
+.mapping-section{margin-top:4px}
+.account-row{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.account-row label{color:#64748b;font-size:10px;letter-spacing:.12em;white-space:nowrap}
+.account-row select{flex:1;padding:8px 10px;border:1px solid rgba(148,163,184,.15);border-radius:9px;background:#131820;color:#cbd5e1;font:11px Inter}
+.new-acc-btn{width:auto;margin:0;padding:7px 12px;font-size:10px;border-radius:8px}
+.new-account-form{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:8px;margin-bottom:14px;padding:12px;border:1px solid rgba(0,242,254,.15);border-radius:12px;background:rgba(0,242,254,.04)}
+.new-account-form input,.new-account-form select{padding:7px 9px;border:1px solid rgba(148,163,184,.12);border-radius:7px;background:#131820;color:#cbd5e1;font:11px Inter}
+.new-account-form button{width:auto;margin:0;padding:7px 14px;font-size:10px}
+.sample-label{margin:14px 0 6px;color:#475569;font-size:9px;letter-spacing:.13em}
+.sample-table{overflow-x:auto;border:1px solid rgba(148,163,184,.08);border-radius:10px;background:rgba(0,0,0,.2)}
+.sample-row{display:flex;gap:0;border-bottom:1px solid rgba(148,163,184,.06)}
+.sample-row:last-child{border-bottom:none}
+.sample-row span{flex:1;min-width:80px;padding:6px 10px;color:#64748b;font:10px Inter;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-right:1px solid rgba(148,163,184,.06)}
+.sample-row span:last-child{border-right:none}
+.import-actions{display:flex;gap:10px;margin-top:14px}
+.reset-btn{width:auto;margin:0;padding:10px 14px;font-size:10px;background:rgba(255,255,255,.04);border-color:rgba(148,163,184,.2);color:#64748b}
+.import-result{margin-top:12px;padding:10px 14px;border-radius:10px;background:rgba(24,224,168,.08);border:1px solid rgba(24,224,168,.25);color:#18e0a8;font-size:11px}
+.import-error{margin-top:12px;padding:10px 14px;border-radius:10px;background:rgba(255,77,141,.08);border:1px solid rgba(255,77,141,.25);color:#ff4d8d;font-size:11px}
+.check.mapped{color:#18e0a8}
+button:disabled{opacity:.45;cursor:not-allowed}

@@ -41,7 +41,7 @@
   </section>
 
   <section class="metrics">
-    @for (metric of metrics; track metric.label; let index = $index) {
+    @for (metric of metrics(); track metric.label; let index = $index) {
       <article class="metric panel">
         <div><span>0{{ index + 1 }}</span><small>{{ metric.label }}</small><i>•••</i></div>
         <strong>{{ metric.prefix }}{{ metric.value }}<sup>{{ metric.suffix }}</sup></strong>
@@ -119,11 +119,15 @@
         <span>3 ACTIVE</span>
       </header>
       <div class="card-stack">
-        @for (card of cards; track card.name; let index = $index) {
+        @for (card of cards(); track card.name; let index = $index) {
           <article class="credit-card" [style.--accent]="card.color" [style.--index]="index">
             <div><span>VANTA / {{ card.tier }}</span><b>◆</b></div>
             <h3>{{ card.name }}</h3>
             <p>•••• {{ card.number }}</p>
+            <div class="card-stats">
+              <div><small>BILL THIS CYCLE</small><strong>{{ card.totalDue ? '₹' + card.totalDue.toLocaleString('en-IN') : '—' }}</strong></div>
+              <div><small>CASHBACK EARNED</small><strong style="color:#00ffa3">{{ card.cashback ? '₹' + card.cashback.toFixed(2) : '—' }}</strong></div>
+            </div>
             <footer><span>LOCK {{ card.due }}</span><strong>{{ card.points }} PTS</strong></footer>
           </article>
         }

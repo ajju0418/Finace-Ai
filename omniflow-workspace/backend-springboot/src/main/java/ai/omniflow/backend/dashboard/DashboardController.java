@@ -1,44 +1,71 @@
 package ai.omniflow.backend.dashboard;
 
-import java.util.List;
-import java.util.Map;
-
+import ai.omniflow.backend.account.Account;
+import ai.omniflow.backend.account.AccountRepository;
+import ai.omniflow.backend.transaction.TransactionRepository;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.math.BigDecimal;
+import java.util.*;
+
 @RestController
 @RequestMapping("/api/dashboard")
 public class DashboardController {
+
+    private final TransactionRepository transactions;
+    private final AccountRepository accounts;
+
+    public DashboardController(TransactionRepository transactions, AccountRepository accounts) {
+        this.transactions = transactions;
+        this.accounts = accounts;
+    }
+
     @GetMapping("/summary")
     public Map<String, Object> summary() {
-        return Map.of(
-                "netWorth", 2487500,
-                "monthlySpend", 86420,
-                "cashbackEarned", 4830,
-                "savingsRate", 34.8);
+        BigDecimal totalSpend = transactions.totalSpend();
+        BigDecimal totalIncome = transactions.totalIncome();
+        BigDecimal totalCashback = transactions.sumTotalCashback();
+
+        List<Account> allAccounts = accounts.findAll();
+        BigDecimal netWorth = allAccounts.stream()
+                .map(Account::getBalance)
+                .filter(Objects::nonNull)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("netWorth", netWorth);
+        result.put("totalSpend", totalSpend);
+        result.put("totalIncome", totalIncome);
+        result.put("totalCashback", totalCashback);
+        result.put("savingsRate", totalIncome.signum() == 0 ? 0 :
+                totalIncome.subtract(totalSpend).multiply(BigDecimal.valueOf(100))
+                        .divide(totalIncome, 1, java.math.RoundingMode.HALF_UP));
+        return result;
     }
 
-    @GetMapping("/cash-flow")
-    public Map<String, Object> cashFlow() {
-        return Map.of(
-                "nodes", List.of(
-                        node("Salary", "#00F2FE"), node("Freelance", "#6EE7F9"),
-                        node("Main Bank", "#4FACFE"), node("HDFC Infinia", "#7C5CFC"),
-                        node("Investments", "#18E0A8"), node("Home", "#FFB86B"),
-                        node("Lifestyle", "#FF4D8D"), node("Travel", "#FF0844")),
-                "links", List.of(
-                        link("Salary", "Main Bank", 180000), link("Freelance", "Main Bank", 42000),
-                        link("Main Bank", "Investments", 72000), link("Main Bank", "Home", 48000),
-                        link("Main Bank", "HDFC Infinia", 36000), link("HDFC Infinia", "Lifestyle", 22000),
-                        link("HDFC Infinia", "Travel", 14000)));
+    @GetMapping("/spend-by-category")
+    public List<Map<String, Object>> spendByCategory() {
+        return transactions.spendByCategory().stream().map(row -> {
+            Map<String, Object> m = new LinkedHashMap<>();
+            m.put("category", row[0]);
+            m.put("amount", row[1]);
+            return m;
+        }).toList();
     }
 
-    private Map<String, Object> node(String name, String color) {
-        return Map.of("name", name, "color", color);
-    }
-
-    private Map<String, Object> link(String source, String target, int value) {
-        return Map.of("source", source, "target", target, "value", value);
+    @GetMapping("/cashback-by-account")
+    public List<Map<String, Object>> cashbackByAccount() {
+        return accounts.findAll().stream().map(acc -> {
+            Map<String, Object> m = new LinkedHashMap<>();
+            m.put("accountId", acc.getId());
+            m.put("accountName", acc.getName());
+            m.put("type", acc.getType());
+            m.put("cashback", transactions.sumCashbackByAccount(acc.getId()));
+            m.put("totalSpend", transactions.sumSpendByAccount(acc.getId()));
+            m.put("color", acc.getColor());
+            return m;
+        }).toList();
     }
 }
