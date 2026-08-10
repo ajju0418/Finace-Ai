@@ -6,6 +6,7 @@ import {
   ViewChild,
   ViewEncapsulation,
 } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import * as THREE from 'three';
 import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
 import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
@@ -157,6 +158,7 @@ interface FlowLink {
 @Component({
   selector: 'app-cash-flow-sankey',
   standalone: true,
+  imports: [CommonModule],
   template: `
     <div class="flow-command-center">
       <!-- Mode Rail -->
@@ -1168,15 +1170,15 @@ export class CashFlowSankeyComponent implements AfterViewInit, OnDestroy {
           child.rotation.z += delta * child.rotationSpeed;
         }
         // Animate tower particles
-        if (child instanceof THREE.Points && child.towerHeight) {
-          const positions = child.geometry.attributes.position.array as Float32Array;
+        if (child instanceof THREE.Points && (child as any).towerHeight) {
+          const positions = child.geometry.attributes['position'].array as Float32Array;
           for (let i = 0; i < positions.length; i += 3) {
             positions[i + 1] += delta * 0.5;
-            if (positions[i + 1] > child.towerHeight) {
+            if (positions[i + 1] > (child as any).towerHeight) {
               positions[i + 1] = 0;
             }
           }
-          child.geometry.attributes.position.needsUpdate = true;
+          child.geometry.attributes['position'].needsUpdate = true;
         }
       });
     });
@@ -1186,8 +1188,8 @@ export class CashFlowSankeyComponent implements AfterViewInit, OnDestroy {
       anim.progress += delta * anim.speed;
       if (anim.progress > 1) anim.progress = 0;
 
-      const positions = anim.points.geometry.attributes.position.array as Float32Array;
-      const alphas = anim.points.geometry.attributes.alpha.array as Float32Array;
+      const positions = anim.points.geometry.attributes['position'].array as Float32Array;
+      const alphas = anim.points.geometry.attributes['alpha'].array as Float32Array;
       const count = positions.length / 3;
 
       for (let i = 0; i < count; i++) {
@@ -1203,21 +1205,21 @@ export class CashFlowSankeyComponent implements AfterViewInit, OnDestroy {
         alphas[i] = fadeIn * fadeOut * 0.8;
       }
 
-      anim.points.geometry.attributes.position.needsUpdate = true;
-      anim.points.geometry.attributes.alpha.needsUpdate = true;
+      anim.points.geometry.attributes['position'].needsUpdate = true;
+      anim.points.geometry.attributes['alpha'].needsUpdate = true;
     });
 
     // Animate data particles
     if (this.dataParticles) {
       this.dataParticles.rotation.y += delta * 0.05;
-      const positions = this.dataParticles.geometry.attributes.position.array as Float32Array;
+      const positions = this.dataParticles.geometry.attributes['position'].array as Float32Array;
       for (let i = 0; i < positions.length; i += 3) {
         positions[i + 1] += delta * 0.2;
         if (positions[i + 1] > 10) {
           positions[i + 1] = -10;
         }
       }
-      this.dataParticles.geometry.attributes.position.needsUpdate = true;
+      this.dataParticles.geometry.attributes['position'].needsUpdate = true;
     }
 
     // Animate holo rings

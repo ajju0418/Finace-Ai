@@ -1,0 +1,112 @@
+/* ═══════════════════════════════════════════════════════════════════
+   Aurora theme layer — matches the login / signup pages.
+   Loaded last so it refines the recolored app.css + vanta.css.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Living aurora glow drifting behind the whole dashboard */
+main::before {
+  content: '';
+  position: fixed;
+  inset: -20%;
+  z-index: -3;
+  pointer-events: none;
+  opacity: 0.4;
+  background:
+    radial-gradient(30% 30% at 15% 20%, rgba(99, 102, 241, 0.55), transparent 60%),
+    radial-gradient(30% 30% at 85% 15%, rgba(236, 72, 153, 0.45), transparent 60%),
+    radial-gradient(35% 35% at 72% 85%, rgba(34, 211, 238, 0.4), transparent 60%),
+    radial-gradient(30% 30% at 18% 90%, rgba(168, 85, 247, 0.5), transparent 60%);
+  background-size: 200% 200%;
+  animation: auroraDrift 22s ease-in-out infinite;
+  filter: blur(40px) saturate(1.15);
+}
+@keyframes auroraDrift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Primary hero CTA -> animated aurora gradient (same as auth submit button) */
+.hero-actions button {
+  border: 0 !important;
+  border-radius: 12px !important;
+  background: linear-gradient(120deg, #6366f1, #a855f7 45%, #ec4899 78%, #f97316) !important;
+  background-size: 160% 160% !important;
+  color: #fff !important;
+  animation: auroraDrift 6s ease infinite;
+}
+.hero-actions button span { color: #fff !important; }
+.hero-actions button:hover { box-shadow: 0 14px 40px rgba(168, 85, 247, 0.35); }
+
+/* Sign-out button -> subtle aurora outline */
+.profile .logout {
+  background: linear-gradient(120deg, rgba(99, 102, 241, 0.2), rgba(236, 72, 153, 0.16)) !important;
+  border-color: rgba(168, 85, 247, 0.5) !important;
+  color: #e9d5ff !important;
+}
+.profile .logout:hover {
+  background: linear-gradient(120deg, rgba(99, 102, 241, 0.34), rgba(236, 72, 153, 0.28)) !important;
+  color: #fff !important;
+}
+
+/* Selected flow-mode + tab get an aurora wash */
+.mode.selected {
+  background: linear-gradient(145deg, rgba(168, 85, 247, 0.2), rgba(99, 102, 241, 0.08)) !important;
+  border-color: rgba(168, 85, 247, 0.5) !important;
+}
+.tabs .selected {
+  background: linear-gradient(120deg, rgba(99, 102, 241, 0.2), rgba(236, 72, 153, 0.16)) !important;
+  color: #e9d5ff !important;
+}
+
+/* ═══════════════════════════════════════════════════════════════════
+   Full-bleed layout + larger, more legible type
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* Use the entire screen width instead of a centered 1420px column */
+main {
+  max-width: none !important;
+  padding: 0 clamp(20px, 3.5vw, 64px) !important;
+}
+
+/* Nav / chrome */
+.brand { font-size: 15px !important; }
+.navlinks a { font-size: 13px !important; }
+.profile { font-size: 12px !important; }
+.operation-bar { font-size: 9px !important; }
+
+/* Hero */
+.hero p { font-size: 15px !important; line-height: 1.85 !important; }
+.kicker { font-size: 11px !important; }
+.hero-actions button { font-size: 13px !important; }
+.hero-actions small { font-size: 11px !important; }
+
+/* Metric cards */
+.metric > div small { font-size: 11px !important; }
+.metric strong { font-size: 34px !important; }
+.metric sup { font-size: 12px !important; }
+.metric footer { font-size: 11px !important; }
+
+/* Flow theater */
+.flow h2, .cards h2 { font-size: 29px !important; }
+.flow header p { font-size: 12px !important; }
+.flow-topline { font-size: 9px !important; }
+.tabs button { font-size: 11px !important; }
+.flow-pins span { font-size: 9px !important; }
+.flow-pins strong { font-size: 14px !important; }
+.mode span { font-size: 9px !important; }
+.mode strong { font-size: 13px !important; }
+.mode small { font-size: 11px !important; }
+.flow-stage aside > strong { font-size: 29px !important; }
+.flow-stage aside > small { font-size: 9px !important; }
+.flow-stage li { font-size: 10px !important; }
+.health b { font-size: 18px !important; }
+.flow-legend { font-size: 11px !important; }
+
+/* Cards & footer */
+.cards > header > span { font-size: 11px !important; }
+.credit-card h3 { font-size: 20px !important; }
+.credit-card p { font-size: 12px !important; }
+.credit-card > div, .credit-card footer { font-size: 9px !important; }
+.reward-line { font-size: 12px !important; }
+.reward-line strong { font-size: 20px !important; }
+.page-footer { font-size: 10px !important; }

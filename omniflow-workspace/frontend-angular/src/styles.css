@@ -4,5 +4,5 @@
 :root { color-scheme: dark; font-family: Inter, system-ui, sans-serif; background: #090a0c; color: #e5edf5; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body { margin: 0; min-width: 320px; background: radial-gradient(circle at 78% -8%, rgba(255, 20, 55, .11), transparent 31%), radial-gradient(circle at 5% 35%, rgba(92, 5, 22, .08), transparent 25%), #090a0c; }
+body { margin: 0; min-width: 320px; background: radial-gradient(circle at 82% -8%, rgba(168, 85, 247, .14), transparent 34%), radial-gradient(circle at 8% 12%, rgba(99, 102, 241, .12), transparent 30%), radial-gradient(circle at 12% 92%, rgba(34, 211, 238, .08), transparent 28%), radial-gradient(circle at 95% 88%, rgba(236, 72, 153, .08), transparent 26%), #080810; }
 button, select, input { font: inherit; }
